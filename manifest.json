@@ -1,23 +1,40 @@
 {
-  "background_color": "#ffffff",
-  "description": "Resume",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/",
   "name": "Luis Manuel Ruiz",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "Luis M Ruiz",
+  "description": "Resume of Luis Manuel Ruiz, electrical and software engineer.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
       "src": "assets/img/favicon.ico",
-      "type": "image/x-icon"
+      "type": "image/x-icon",
+      "sizes": "128x128",
+      "purpose": "any"
     },
     {
-      "src": "assets/img/424x424.png",
+      "src": "assets/img/icon-192.png",
       "type": "image/png",
-      "sizes": "424x424"
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ]
 }

@@ -1,0 +1,15 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+
+# Editors
+.vscode/
+.idea/
+
+# Local scratch
+.tmp_assets/
+__pycache__/
+*.pyc
