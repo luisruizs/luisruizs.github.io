@@ -11,8 +11,9 @@ to `main`; GitHub Pages serves them directly.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The whole page: about, experience, education, skills, training, certifications, languages, recommendations, projects, QR |
-| `css/styles.css` | Bootstrap 5 + the Start Bootstrap *Resume* theme, plus local tweaks |
-| `css/print.css` | Print layout: single column, no sidebar, expanded link targets, A4 margins |
+| `css/styles.css` | Bootstrap 5 + the Start Bootstrap *Resume* theme (vendored, avoid editing) |
+| `css/site.css` | Presentation layer: dark sidebar, section rules, role rows with dates, skill and certification grids |
+| `css/print.css` | Print layout: single column, no sidebar, portrait top right, expanded link targets, A4 margins |
 | `js/scripts.js` | Scrollspy, mobile navbar behaviour and the print button |
 | `assets/img/` | Images. `Weather.webp` is the animated project preview, `profile.jpg`/`Thumbnail.jpg` are the portrait, `og-image.jpg` is the 1200x630 social card, `icon-*` are the PWA icons generated from `424x424.png` |
 | `manifest.json` | Web app manifest (installable PWA) |

@@ -129,4 +129,149 @@
     .text-warning {
         color: #212529 !important;
     }
+
+    /* Restyled components keep their hierarchy on paper. */
+    #about h1 {
+        font-size: 22pt;
+    }
+
+    .hero-role {
+        font-size: 10pt;
+        margin-bottom: 4pt !important;
+    }
+
+    .hero-summary {
+        font-size: 9pt;
+        margin-bottom: 6pt !important;
+    }
+
+    .meta-list {
+        display: block !important;
+        margin-bottom: 6pt !important;
+    }
+
+    .meta-list li {
+        display: inline;
+        border: 0 !important;
+        background: none !important;
+        padding: 0 !important;
+        font-size: 9pt;
+    }
+
+    .meta-list li + li::before {
+        content: "\00b7 ";
+        color: #adb5bd;
+    }
+
+    .actions {
+        display: block !important;
+    }
+
+    /* Icons are decorative: drop them so no missing glyphs reach the paper. */
+    .resume-section-content i,
+    .resume-section-content svg {
+        display: none !important;
+    }
+
+    .btn-ghost i,
+    .btn-ghost svg,
+    .btn-accent i,
+    .btn-accent svg {
+        display: none !important;
+    }
+
+    .btn-ghost {
+        border: 0 !important;
+        background: none !important;
+        padding: 0 !important;
+        margin-right: 10pt;
+        font-size: 9pt;
+    }
+
+    /* Small portrait at the top right, the way a printed CV reads. */
+    #about .text-center.d-lg-none {
+        float: right;
+        width: 26mm !important;
+        margin: 0 0 6pt 8pt !important;
+        text-align: right !important;
+    }
+
+    #about .text-center.d-lg-none img {
+        width: 26mm !important;
+        border-radius: 50%;
+        border: 0 !important;
+    }
+
+    #about h1 {
+        margin-top: 0 !important;
+    }
+
+    .role-title {
+        font-size: 10pt;
+    }
+
+    .role-org {
+        font-size: 9pt;
+    }
+
+    .role-dates,
+    .cert-meta {
+        font-size: 8pt;
+    }
+
+    .bullets {
+        padding-left: 10pt !important;
+        margin-top: 3pt !important;
+    }
+
+    .bullets li {
+        margin-bottom: 1pt !important;
+    }
+
+    .bullets li::marker {
+        color: #212529;
+    }
+
+    .skill-row {
+        grid-template-columns: 32mm 1fr !important;
+        padding: 2pt 0 !important;
+    }
+
+    .skill-label,
+    .group-label {
+        color: #212529 !important;
+        font-size: 7.5pt;
+    }
+
+    .group-label {
+        margin-top: 7pt !important;
+    }
+
+    .links-list {
+        columns: 2;
+        column-gap: 10mm;
+    }
+
+    .links-list li {
+        margin-bottom: 2pt !important;
+    }
+
+    .project {
+        grid-template-columns: 1fr !important;
+        padding: 4pt 0 !important;
+    }
+
+    .quote {
+        border-left: 1px solid #dee2e6;
+        margin-bottom: 6pt !important;
+    }
+
+    .lang-row {
+        grid-template-columns: 25mm 1fr !important;
+        padding: 2pt 0 !important;
+    }
+
+    .qr-block img {
+        width: 26mm !important;
+    }
 }
