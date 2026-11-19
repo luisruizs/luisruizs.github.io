@@ -407,34 +407,6 @@ hr {
     color: var(--muted);
 }
 
-/* ---------- Quotes ---------- */
-
-.quote {
-    margin: 0 0 1.75rem;
-    padding-left: 1.15rem;
-    border-left: 2px solid var(--accent-soft);
-}
-
-.quote:last-child {
-    margin-bottom: 0;
-}
-
-.quote blockquote {
-    margin: 0 0 0.5rem;
-}
-
-.quote p {
-    font-size: 1rem;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: var(--measure);
-}
-
-.quote figcaption {
-    font-size: 0.8rem;
-    color: var(--muted);
-}
-
 /* ---------- Projects ---------- */
 
 .project {
@@ -453,10 +425,6 @@ hr {
 .project:last-of-type {
     border-bottom: 0;
     padding-bottom: 0;
-}
-
-.project.project-no-media {
-    grid-template-columns: 1fr;
 }
 
 .project-media img {

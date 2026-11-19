@@ -10,7 +10,7 @@ to `main`; GitHub Pages serves them directly.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | The whole page: about, experience, education, skills, training, certifications, languages, recommendations, projects, QR |
+| `index.html` | The whole page: about, experience, education, skills, training, certifications, languages, projects, QR |
 | `css/styles.css` | Bootstrap 5 + the Start Bootstrap *Resume* theme (vendored, avoid editing) |
 | `css/site.css` | Presentation layer: dark sidebar, section rules, role rows with dates, skill and certification grids |
 | `css/print.css` | Print layout: single column, no sidebar, portrait top right, expanded link targets, A4 margins |

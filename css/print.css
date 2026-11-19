@@ -261,11 +261,6 @@
         padding: 4pt 0 !important;
     }
 
-    .quote {
-        border-left: 1px solid #dee2e6;
-        margin-bottom: 6pt !important;
-    }
-
     .lang-row {
         grid-template-columns: 25mm 1fr !important;
         padding: 2pt 0 !important;
