@@ -31,4 +31,10 @@ window.addEventListener('DOMContentLoaded', event => {
         });
     });
 
+    // Print button in the header
+    const printButton = document.body.querySelector('#printResume');
+    if (printButton) {
+        printButton.addEventListener('click', () => window.print());
+    }
+
 });

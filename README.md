@@ -10,12 +10,22 @@ to `main`; GitHub Pages serves them directly.
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | The whole page: about, experience, education, skills, training, certifications, projects, QR |
+| `index.html` | The whole page: about, experience, education, skills, training, certifications, languages, recommendations, projects, QR |
 | `css/styles.css` | Bootstrap 5 + the Start Bootstrap *Resume* theme, plus local tweaks |
-| `js/scripts.js` | Scrollspy and mobile navbar behaviour |
-| `assets/img/` | Images. Page previews are animated WebP, `profile.jpg`/`Thumbnail.jpg` are the portrait, `og-image.jpg` is the 1200x630 social card, `icon-*` are the PWA icons generated from `424x424.png` |
+| `css/print.css` | Print layout: single column, no sidebar, expanded link targets, A4 margins |
+| `js/scripts.js` | Scrollspy, mobile navbar behaviour and the print button |
+| `assets/img/` | Images. `Weather.webp` is the animated project preview, `profile.jpg`/`Thumbnail.jpg` are the portrait, `og-image.jpg` is the 1200x630 social card, `icon-*` are the PWA icons generated from `424x424.png` |
 | `manifest.json` | Web app manifest (installable PWA) |
 | `pwabuilder-sw.js` | Service worker: network-first HTML, stale-while-revalidate for scripts, styles, images and fonts |
+
+## Content sources
+
+The CV mirrors the public LinkedIn profile (<https://www.linkedin.com/in/luisruizs>):
+experience, certifications, languages, the OIQ licence and the recommendations come
+from there. Certifications are kept after they expire, with their expiry date shown.
+
+Projects are only listed while the site they link to is live. A dead site is removed
+rather than left pointing nowhere.
 
 ## Conventions
 
@@ -23,6 +33,7 @@ to `main`; GitHub Pages serves them directly.
   so the layout does not shift.
 - External links open in a new tab with `rel="noopener noreferrer"`.
 - Decorative icons carry `aria-hidden="true"`; icon-only links carry an `aria-label`.
+- Section ids are lowercase and match the sidebar anchors.
 - Animated previews are WebP, not GIF. To convert a new recording:
 
 ```powershell
