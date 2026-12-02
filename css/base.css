@@ -77,6 +77,11 @@ svg {
     vertical-align: middle;
 }
 
+/* The sprite is a lookup table, not layout. */
+.icon-sprite {
+    display: none;
+}
+
 button {
     margin: 0;
     font-family: inherit;
