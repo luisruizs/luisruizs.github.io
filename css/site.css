@@ -1,20 +1,35 @@
 /* Presentation layer on top of the Start Bootstrap Resume theme. */
 
 :root {
-    --accent: #b0522f;
-    --accent-dark: #96452a;
-    --accent-soft: #f2e7e1;
-    --ink: #171b21;
-    --ink-soft: #2c333c;
-    --body: #474e59;
-    --muted: #6d7681;
-    --hairline: #e3e6ea;
-    --sidebar: #1b2128;
+    color-scheme: light dark;
+    --accent: light-dark(#b0522f, #e08a63);
+    --accent-dark: light-dark(#96452a, #f0a07a);
+    --accent-soft: light-dark(#f2e7e1, #3a2620);
+    --ink: light-dark(#171b21, #f3f6f9);
+    --ink-soft: light-dark(#2c333c, #d9dfe6);
+    --body: light-dark(#474e59, #b9c2cc);
+    --muted: light-dark(#6b7480, #98a2ad);
+    --hairline: light-dark(#e3e6ea, #2b323a);
+    --sidebar: light-dark(#1b2128, #0f1318);
+    --surface: light-dark(#ffffff, #14181d);
+    --panel: light-dark(#fbfbfa, #1c2229);
+    --on-accent: light-dark(#ffffff, #14181d);
+    --separator: light-dark(#c6cbd2, #3a424c);
     --measure: 66ch;
+}
+
+/* The toggle pins one scheme; without data-theme the CSS follows the OS. */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
 
 body {
     color: var(--body);
+    background-color: var(--surface);
     font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -25,6 +40,56 @@ h1,
 h2,
 h3 {
     color: var(--ink);
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    z-index: 1100;
+    padding: 0.6rem 1rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    left: 1rem;
+}
+
+/* ---------- Update banner ---------- */
+
+.update-banner {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+}
+
+.update-banner[hidden] {
+    display: none;
+}
+
+.update-banner .btn-ghost {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.7rem;
 }
 
 /* ---------- Sidebar ---------- */
@@ -59,12 +124,17 @@ h3 {
     padding: 0.4rem 0;
 }
 
+/* Native scrollspy: the browser marks the link whose section is in view */
+#navbarResponsive {
+    scroll-target-group: auto;
+}
+
 #sideNav .navbar-nav .nav-item .nav-link:hover,
-#sideNav .navbar-nav .nav-item .nav-link.active {
+#sideNav .navbar-nav .nav-item .nav-link:is(:target-current, .active) {
     color: #fff;
 }
 
-#sideNav .navbar-nav .nav-item .nav-link.active::after {
+#sideNav .navbar-nav .nav-item .nav-link:is(:target-current, .active)::after {
     content: "";
     display: block;
     width: 18px;
@@ -80,6 +150,12 @@ section.resume-section {
     min-height: 0;
     padding: 3.25rem 2.5rem;
     max-width: 64rem;
+}
+
+/* Section targets receive focus from the sidebar links; no ring on a container. */
+section.resume-section:focus,
+section.resume-section:focus-visible {
+    outline: none;
 }
 
 section.resume-section > .resume-section-content > h2 {
@@ -147,7 +223,7 @@ hr {
 .meta-list li {
     font-size: 0.8rem;
     color: var(--muted);
-    background: #fbfbfa;
+    background: var(--panel);
     border: 1px solid var(--hairline);
     border-radius: 999px;
     padding: 0.2rem 0.75rem;
@@ -184,9 +260,10 @@ hr {
     padding: 0.55rem 0.95rem;
     border-radius: 2px;
     border: 1px solid var(--hairline);
-    background: #fff;
+    background: var(--surface);
     color: var(--ink-soft);
     text-decoration: none;
+    cursor: pointer;
 }
 
 .btn-ghost:hover {
@@ -202,13 +279,32 @@ hr {
 .btn-accent {
     border-color: var(--accent);
     background: var(--accent);
-    color: #fff !important;
+    color: var(--on-accent) !important;
     cursor: pointer;
 }
 
 .btn-accent:hover {
     background: var(--accent-dark);
     border-color: var(--accent-dark);
+}
+
+/* ---------- Inline icons (sprite in index.html) ---------- */
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: currentColor;
+    vertical-align: -0.125em;
+}
+
+/* Widths match the Font Awesome glyph boxes they replaced. */
+.icon-linkedin {
+    width: 0.875em;
+}
+
+.icon-pdf {
+    width: 0.75em;
 }
 
 /* ---------- Roles (experience, education) ---------- */
@@ -314,7 +410,7 @@ hr {
 .skill-items li:not(:last-child)::after {
     content: "\00b7";
     margin: 0 0.5rem;
-    color: #c6cbd2;
+    color: var(--separator);
 }
 
 @media (min-width: 768px) {

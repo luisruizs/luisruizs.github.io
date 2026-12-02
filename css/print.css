@@ -1,5 +1,10 @@
 /* Print layout: one column on white paper, no sidebar, link targets spelled out. */
 @media print {
+    /* Paper is always the light palette, whatever the screen theme. */
+    :root {
+        color-scheme: light;
+    }
+
     @page {
         margin: 10mm;
     }
