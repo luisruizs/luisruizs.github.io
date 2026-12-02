@@ -42,7 +42,9 @@ async function trim(cacheName) {
 
 async function networkFirst(request, cacheName, timeoutMs) {
     const cache = await caches.open(cacheName);
-    const networkRequest = fetch(request).then(async (response) => {
+    // Revalidate every time: GitHub Pages sends max-age=600, which would otherwise
+    // let the HTTP cache answer with the previous deploy for up to ten minutes.
+    const networkRequest = fetch(request, { cache: 'no-cache' }).then(async (response) => {
         if (response && response.ok) {
             await cache.put(request, response.clone());
             await trim(cacheName);
